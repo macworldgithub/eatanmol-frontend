@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    { "source": "/iife.js", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
+    { "source": "/iife.css", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}

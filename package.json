@@ -1,0 +1,12 @@
+{
+  "name": "eatanmol-assistant-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/preview.mjs",
+    "check": "node --check public/iife.js && node --check scripts/build.mjs && node --check scripts/preview.mjs"
+  }
+}

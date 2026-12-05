@@ -1,0 +1,29 @@
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+
+if (process.env.VERCEL !== '1') {
+  try {
+    process.loadEnvFile(new URL('../.env', import.meta.url));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+const backend = process.env.BACKEND_URL?.trim();
+const isVercel = process.env.VERCEL === '1';
+if (!backend && isVercel) throw new Error('Set BACKEND_URL to the Vercel backend origin before deploying the frontend.');
+
+const url = new URL(backend || 'http://127.0.0.1:3000');
+const local = !isVercel && url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+if ((!local && url.protocol !== 'https:') || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+  throw new Error('BACKEND_URL must be the origin of the API server, such as https://your-backend.vercel.app.');
+}
+
+const source = new URL('../public/', import.meta.url);
+const output = new URL('../dist/', import.meta.url);
+const template = await readFile(new URL('index.html', source), 'utf8');
+const endpoint = new URL('/api/chat', url).href;
+await mkdir(output, { recursive: true });
+await Promise.all([
+  writeFile(new URL('index.html', output), template.replace('__CHAT_ENDPOINT__', endpoint)),
+  ...['iife.js', 'iife.css'].map(name => copyFile(new URL(name, source), new URL(name, output)))
+]);
