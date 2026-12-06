@@ -27,7 +27,7 @@ const endpoint = new URL('/api/chat', url).href;
 await mkdir(pdfOutput, { recursive: true });
 await Promise.all([
   writeFile(new URL('index.html', output), template.replace('__CHAT_ENDPOINT__', endpoint)),
-  ...['iife.js', 'iife.css', 'menu-viewer.html', 'menu-viewer.css', 'menu-viewer.mjs'].map(name => copyFile(new URL(name, source), new URL(name, output))),
+  ...['iife.js', 'iife.css', 'eat-anmol-logo.png', 'menu-viewer.html', 'menu-viewer.css', 'menu-viewer.mjs'].map(name => copyFile(new URL(name, source), new URL(name, output))),
   ...['pdf.min.mjs', 'pdf.worker.min.mjs'].map(name => copyFile(new URL(`legacy/build/${name}`, pdfjs), new URL(name, pdfOutput))),
   ...['cmaps', 'iccs', 'standard_fonts', 'wasm'].map(name => cp(new URL(`${name}/`, pdfjs), new URL(`${name}/`, pdfOutput), { recursive: true })),
   copyFile(new URL('LICENSE', pdfjs), new URL('LICENSE', pdfOutput))

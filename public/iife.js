@@ -55,7 +55,7 @@
     <div class="widget">
       <section class="panel" id="anmol-panel" role="dialog" aria-labelledby="anmol-title" hidden>
         <header class="header">
-          <span class="mark" aria-hidden="true">A</span>
+          <img class="brand-logo" width="278" height="100" alt="">
           <div class="identity">
             <h2 id="anmol-title" tabindex="-1">EatAnmol Assistant</h2>
             <p>Catering &amp; Events</p>
@@ -117,6 +117,8 @@
         <span>${launcherLabel}</span>
       </button>
     </div>`;
+
+  root.querySelector('.brand-logo').src = new URL('eat-anmol-logo.png', script.src).href;
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';

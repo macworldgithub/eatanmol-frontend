@@ -22,7 +22,7 @@ Replace both domains and paste the script into your website’s footer or site-w
 ></script>
 ```
 
-You can set `data-css` to an absolute stylesheet URL if you host the CSS separately. Add the site's origin to the backend’s `ALLOWED_ORIGINS`. If the site uses a Content Security Policy, allow the frontend origin in `script-src` and `style-src`, and the backend origin in `connect-src`.
+You can set `data-css` to an absolute stylesheet URL if you host the CSS separately. Keep `eat-anmol-logo.png` in the same directory as `iife.js` when self-hosting the widget. Add the site's origin to the backend’s `ALLOWED_ORIGINS`. If the site uses a Content Security Policy, allow the frontend origin in `script-src`, `style-src`, and `img-src`, and the backend origin in `connect-src`.
 
 ## Menus and forms inside the widget
 

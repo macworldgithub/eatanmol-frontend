@@ -8,6 +8,7 @@ const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/iife.js', ['iife.js', 'text/javascript; charset=utf-8']],
   ['/iife.css', ['iife.css', 'text/css; charset=utf-8']],
+  ['/eat-anmol-logo.png', ['eat-anmol-logo.png', 'image/png']],
   ['/menu-viewer.html', ['menu-viewer.html', 'text/html; charset=utf-8']],
   ['/menu-viewer.css', ['menu-viewer.css', 'text/css; charset=utf-8']],
   ['/menu-viewer.mjs', ['menu-viewer.mjs', 'text/javascript; charset=utf-8']]
