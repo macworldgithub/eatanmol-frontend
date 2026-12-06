@@ -1,9 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci --omit=optional",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/menu-pdf/pakistani.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Anmol-Pakistani-Menu_compressed.pdf" },
+    { "source": "/menu-pdf/indian.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Anmol-Indian-Menu_compressed.pdf" },
+    { "source": "/menu-pdf/middle-eastern.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Anmol-Middle-Eastern-Menu_compressed.pdf" },
+    { "source": "/menu-pdf/indo-chinese.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Anmol-Indo-Chinese-Menu_compressed.pdf" },
+    { "source": "/menu-pdf/continental.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Continental-Menu_compressed.pdf" },
+    { "source": "/menu-pdf/fusion.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Fusion-Menu_new_compressed.pdf" },
+    { "source": "/menu-pdf/action-station.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Action-Station_compressed.pdf" },
+    { "source": "/menu-pdf/butler-passed.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Buttler-Passed_compressed.pdf" },
+    { "source": "/menu-pdf/display-style.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Display-Style_compressed.pdf" },
+    { "source": "/menu-pdf/family-style.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Family-Style_compressed.pdf" },
+    { "source": "/menu-pdf/buffet-style.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/11/Buffet-Style.pdf" },
+    { "source": "/menu-pdf/plated-style.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/11/Plated.pdf" },
+    { "source": "/menu-pdf/iftar.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Iftar-Packages-2026_compressed.pdf" },
+    { "source": "/menu-pdf/full-service.pdf", "destination": "https://eatanmol.com/wp-content/uploads/2026/10/Anmol_Events_Menu_October_2025-1_compressed.pdf" }
+  ],
   "headers": [
     { "source": "/iife.js", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
     { "source": "/iife.css", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }

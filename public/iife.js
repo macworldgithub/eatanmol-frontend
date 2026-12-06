@@ -11,8 +11,7 @@
   const officialHosts = new Set(['eatanmol.com', 'www.eatanmol.com', 'shop-anmol.com', 'anmol.tripleseat.com', 'portal.tripleseat.com']);
   const site = 'https://eatanmol.com';
   const menuHub = `${site}/catering/menu/`;
-  const menuBook = `${site}/wp-content/uploads/2025/11/Anmol_Events_Menu_October_2025-1.pdf`;
-  const cuisinePDFs = `${site}/wp-content/uploads/2025/10/`;
+  const menuSources = /* menu sources */ {};
   const forms = {
     inquiry: {
       title: 'Catering inquiry',
@@ -27,58 +26,27 @@
   };
 
   const menus = [
-    { group: 'Cuisines', entries: [
-      ['Pakistani', `${cuisinePDFs}Anmol-Pakistani-Menu.pdf`, [
-        ['Rice & curries', 'Chicken Sindhi biryani', 'Peshawari karahi', 'Beef nihari', 'Beef haleem'],
-        ['Grill & sweets', 'Chicken malai boti', 'Lahori fish', 'Shahi kheer', 'Gulab jamun']
-      ]],
-      ['Indian', `${cuisinePDFs}Anmol-Indian-Menu.pdf`, [
-        ['Rice & curries', 'Hyderabadi biryani', 'Bombay biryani', 'Delhi korma', 'Palak paneer'],
-        ['Appetizers & sides', 'Masala dosa', 'Paneer tikka', 'Punjabi samosa', 'Tandoori naan']
-      ]],
-      ['Middle Eastern', `${cuisinePDFs}Anmol-Middle-Eastern-Menu.pdf`, [
-        ['Entrées', 'Shawarma', 'Lamb mandi', 'Seasoned minced meat skewers'],
-        ['Sides', 'Hummus with pita', 'Fattoush']
-      ]],
-      ['Indo-Chinese', `${menuHub}indo-chinese-catering-menu/`, [
-        ['Entrées', 'Kung Pao chicken', 'Gobi Manchurian', 'Mongolian beef'],
-        ['Rice, noodles & sides', 'Fried rice', 'Lo mein', 'Vegetable spring rolls']
-      ]],
-      ['Continental', `${cuisinePDFs}Continental-Menu.pdf`, [
-        ['Entrées', 'Smash beef burgers', 'Southern fried chicken', 'BBQ ribs', 'Buffalo wings'],
-        ['Sides & lighter dishes', 'Club sandwich', 'Caesar salad', 'Mac and cheese']
-      ]],
-      ['Fusion', `${cuisinePDFs}Anmol-Fusion-Menu.pdf`, [
-        ['Small plates & mains', 'Papdi chaat tostada', 'Nihari bao', 'Chicken tikka quesadillas', 'Torched Wagyu kebap'],
-        ['Desserts', 'Ras malai tres leches', 'Gulab jamun mousse', 'Paan falooda']
-      ]]
+    { group: 'Menu by Cuisine', entries: [
+      ['pakistani', 'Pakistani Menu', /pakistani/],
+      ['indian', 'Indian Menu', /\bindian\b/],
+      ['middle-eastern', 'Middle Eastern Menu', /middle.east/],
+      ['indo-chinese', 'Indo-Chinese Menu', /indo.chinese/],
+      ['continental', 'Continental Menu', /continental/],
+      ['fusion', 'Fusion Menu', /fusion/]
     ] },
-    { group: 'Service styles', entries: [
-      ['Buffet', `${menuBook}#page=2`, [
-        ['Starters', 'Channa papdi chaat', 'Punjabi samosa', 'Chicken pakora'],
-        ['Mains & desserts', 'Chicken Sindhi biryani', 'Daal makhani', 'Peshawari karahi', 'Rasmalai']
-      ]],
-      ['Plated', `${menuBook}#page=15`, [
-        ['Entrées', 'Smoked chicken sajji', 'Tandoori red snapper', 'Stuffed paneer'],
-        ['Sides & desserts', 'Caprese salad', 'Saffron and dill rice', 'Rasmalai cheesecake']
-      ]],
-      ['Family style', `${menuBook}#page=12`, [
-        ['Shared at the table', 'Chicken pulao', 'Palak paneer', 'Peshawari karahi', 'Chicken malai boti', 'Garlic naan']
-      ]],
-      ['Action stations', `${menuBook}#page=6`, [
-        ['Prepared at the station', 'Pani puri', 'Chaat', 'Masala dosa', 'Kati rolls', 'Sliders', 'Falooda']
-      ]],
-      ['Butler-passed', `${menuBook}#page=8`, [
-        ['Passed appetizers', 'Chicken malai boti bites', 'Paneer tikka skewers', 'Shrimp tempura', 'Tomato basil bruschetta']
-      ]],
-      ['Display style', `${menuBook}#page=9`, [
-        ['Display stations', 'Chicken shawarma bites', 'Khaman dhokla', 'Punjabi samosa', 'Mango lassi', 'Kashmiri chai']
-      ]]
+    { group: 'Menu by Occasion', entries: [] },
+    { group: 'Menu by Course', entries: [
+      ['action-station', 'Action Station', /action.station/],
+      ['butler-passed', 'Butler Passed', /butt?ler.passed/],
+      ['display-style', 'Display Style', /display/],
+      ['family-style', 'Family Style', /family.style/],
+      ['buffet-style', 'Buffet Style Menu', /buffet/],
+      ['plated-style', 'Plated Style Menu', /plated/]
     ] },
-    { group: 'Seasonal', entries: [
-      ['Iftar', `${site}/wp-content/uploads/2026/02/Iftar-Packages-2026.pdf`, [
-        ['Ramadan menu examples', 'Medjool dates', 'Chicken pakora', 'Channa papdi chaat', 'Chicken biryani', 'Beef seekh kabab', 'Gajar halwa']
-      ]]
+    { group: 'Other Menus', entries: [
+      ['trays', 'Order by Tray', /tray/],
+      ['iftar', 'Iftar Menu', /iftar/],
+      ['full-service', 'Full Service Menu', /full.service|events.menu/]
     ] }
   ];
 
@@ -124,7 +92,7 @@
         </footer>
         <section class="feature" aria-labelledby="feature-title" hidden>
           <div class="feature-header">
-            <button type="button" class="back" data-view="chat"><span aria-hidden="true">←</span> Chat</button>
+            <button type="button" class="back" data-view="chat"><span aria-hidden="true">←</span> <span>Chat</span></button>
             <h3 id="feature-title" tabindex="-1"></h3>
           </div>
           <div class="menu-browser" hidden>
@@ -134,6 +102,9 @@
               <button type="button" data-view="trays">Order by tray</button>
               <button type="button" data-view="inquiry">Catering inquiry</button>
             </div>
+          </div>
+          <div class="menu-document" hidden>
+            <div class="menu-document-actions"></div>
           </div>
           <div class="form-browser" data-form="inquiry" hidden></div>
           <div class="form-browser" data-form="trays" hidden></div>
@@ -167,15 +138,19 @@
   const footer = root.querySelector('.footer');
   const feature = root.querySelector('.feature');
   const featureTitle = root.querySelector('#feature-title');
+  const back = root.querySelector('.back');
   const menuBrowser = root.querySelector('.menu-browser');
   const menuGroups = root.querySelector('.menu-groups');
   const menuScroll = root.querySelector('.menu-scroll');
+  const menuDocument = root.querySelector('.menu-document');
+  const menuDocumentActions = root.querySelector('.menu-document-actions');
   const formPanels = Object.fromEntries([...root.querySelectorAll('[data-form]')].map(panel => [panel.dataset.form, panel]));
   const transcript = [];
   let waiting = false;
   let errorMessage;
   let activeView = 'chat';
   let selectedGroup = 0;
+  let openDocument;
   let returnFocus;
 
   function setOpen(open) {
@@ -206,43 +181,34 @@
     }
   }
 
-  function renderMenus(index, selected) {
+  function renderMenus(index) {
     for (const [i, button] of Array.from(menuGroups.children).entries()) {
       button.setAttribute('aria-pressed', String(i === index));
     }
     selectedGroup = index;
-    const note = document.createElement('p');
-    note.className = 'menu-note';
-    note.textContent = index === 2 ? 'Seasonal samples. Ask Anmol about current Iftar packages.' : 'Sample dishes from Anmol’s catering menus.';
-    menuScroll.replaceChildren(note);
-    for (const [name, url, sections] of menus[index].entries) {
-      const card = document.createElement('details');
-      card.className = 'menu-card';
-      card.open = selected ? name === selected : name === menus[index].entries[0][0];
-      const summary = document.createElement('summary');
-      summary.textContent = name;
-      const content = document.createElement('div');
-      content.className = 'menu-card-content';
-      for (const [label, ...dishes] of sections) {
-        const heading = document.createElement('h4');
-        heading.textContent = label;
-        const items = document.createElement('ul');
-        for (const dish of dishes) {
-          const item = document.createElement('li');
-          item.textContent = dish;
-          items.append(item);
-        }
-        content.append(heading, items);
-      }
-      content.append(officialLink({ title: 'View full menu', url }));
-      card.append(summary, content);
-      menuScroll.append(card);
-      if (selected === name) {
-        requestAnimationFrame(() => {
-          menuScroll.scrollTop += card.getBoundingClientRect().top - menuScroll.getBoundingClientRect().top;
-        });
-      }
+    const { entries } = menus[index];
+    if (!entries.length) {
+      const note = document.createElement('p');
+      note.className = 'menu-note';
+      note.textContent = 'Occasion menus are coming soon on the Eat Anmol website.';
+      menuScroll.replaceChildren(note);
+      return;
     }
+    const list = document.createElement('div');
+    list.className = 'menu-list';
+    for (const entry of entries) {
+      const [id, name] = entry;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'menu-card';
+      const arrow = document.createElement('span');
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      card.append(name, arrow);
+      card.addEventListener('click', () => showView(id === 'trays' ? 'trays' : 'menu-document', { group: index, entry }, card));
+      list.append(card);
+    }
+    menuScroll.replaceChildren(list);
     menuScroll.scrollTop = 0;
   }
 
@@ -273,22 +239,45 @@
 
   function showView(view, menu, trigger) {
     if (activeView === 'chat' && view !== 'chat') returnFocus = trigger;
+    const fromCatalog = activeView === 'menus';
+    if (activeView === 'menu-document' && view !== activeView) {
+      openDocument?.remove();
+      openDocument = undefined;
+    }
     activeView = view;
     const showChat = view === 'chat';
+    const showMenuDocument = view === 'menu-document';
     panel.classList.toggle('feature-open', !showChat);
     body.hidden = footer.hidden = !showChat;
     feature.hidden = showChat;
     menuBrowser.hidden = view !== 'menus';
+    menuDocument.hidden = !showMenuDocument;
+    back.dataset.view = showMenuDocument ? 'menus' : 'chat';
+    back.lastElementChild.textContent = showMenuDocument ? 'Menus' : 'Chat';
     for (const [name, container] of Object.entries(formPanels)) container.hidden = name !== view;
 
     if (showChat) {
       (returnFocus?.isConnected ? returnFocus : title).focus({ preventScroll: true });
       return;
     }
-    featureTitle.textContent = view === 'menus' ? 'Catering menus' : forms[view].title;
-    if (view === 'menus') {
-      if (menu || !menuScroll.hasChildNodes()) renderMenus(menu?.group ?? selectedGroup, menu?.name);
+    if (showMenuDocument) {
+      const [id, name] = menu.entry;
+      featureTitle.textContent = name;
+      if (!fromCatalog) renderMenus(menu.group);
+      const original = officialLink({ title: 'Open original PDF', url: menuSources[id] });
+      menuDocumentActions.replaceChildren(...(original ? [original] : []));
+      const viewer = new URL('menu-viewer.html', script.src);
+      viewer.searchParams.set('menu', id);
+      const frame = document.createElement('iframe');
+      frame.title = `${name} PDF viewer`;
+      frame.src = viewer.href;
+      menuDocument.append(frame);
+      openDocument = frame;
+    } else if (view === 'menus') {
+      featureTitle.textContent = 'Catering menus';
+      if (menu || !menuScroll.hasChildNodes()) renderMenus(menu?.group ?? selectedGroup);
     } else {
+      featureTitle.textContent = forms[view].title;
       mountForm(view);
     }
     featureTitle.focus({ preventScroll: true });
@@ -302,15 +291,11 @@
     }
     const url = new URL(official.href);
     if (!['eatanmol.com', 'www.eatanmol.com'].includes(url.hostname)) return null;
-    if ([new URL(menuBook).pathname, '/anmol_events_menu_october_2025-1/', '/catering/menu/events-menu/'].includes(url.pathname)) {
-      return { view: 'menus', menu: { group: 1 } };
-    }
-    const isMenuLink = url.href.startsWith(menuHub) || /menu|iftar/.test(url.pathname);
-    const label = link.title.toLowerCase();
+    const isMenuLink = url.href.startsWith(menuHub) || /menu|iftar|\.pdf$/i.test(url.pathname);
+    if (!isMenuLink) return null;
     for (const [group, { entries }] of menus.entries()) {
-      const entry = entries.find(([name, address]) => new URL(address).pathname === url.pathname ||
-        (isMenuLink && label.includes(name.toLowerCase().replace(/stations$/, 'station'))));
-      if (entry) return { view: 'menus', menu: { group, name: entry[0] } };
+      const entry = entries.find(([id, , aliases]) => id !== 'trays' && (menuSources[id] === official.href || aliases.test(`${url.pathname.toLowerCase()} ${link.title.toLowerCase()}`)));
+      if (entry) return { view: 'menu-document', menu: { group, entry } };
     }
     return url.href.startsWith(menuHub) ? { view: 'menus' } : null;
   }
@@ -331,8 +316,8 @@
     if (/^(?:(?:catering|event) )?(?:inquiry|enquiry|request) form$/.test(request)) return { view: 'inquiry' };
     if (/^(?:order by tray|tray order form)$/.test(request)) return { view: 'trays' };
     for (const [group, { entries }] of menus.entries()) {
-      const entry = entries.find(([name]) => new RegExp(`^${name.toLowerCase()}(?: catering)? menus?$`).test(request));
-      if (entry) return { view: 'menus', menu: { group, name: entry[0] } };
+      const entry = entries.find(([id, , aliases]) => id !== 'trays' && /\bmenus?$/.test(request) && aliases.test(request));
+      if (entry) return { view: 'menu-document', menu: { group, entry } };
     }
     return null;
   }

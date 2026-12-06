@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Eat Anmol menu viewer</title>
+  <link rel="stylesheet" href="menu-viewer.css">
+  <script type="module" src="menu-viewer.mjs"></script>
+</head>
+<body>
+  <div class="toolbar" aria-label="Menu page controls" hidden>
+    <div class="controls">
+      <button type="button" id="previous" aria-label="Previous page">‹</button>
+      <label for="page" class="visually-hidden">Menu page</label>
+      <select id="page"></select>
+      <button type="button" id="next" aria-label="Next page">›</button>
+    </div>
+    <div class="controls" aria-label="Zoom controls">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="fit" aria-label="Fit menu to width">Fit</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <p id="status" role="status">Loading menu…</p>
+  <main id="stage" tabindex="0" aria-label="Official menu page">
+    <div id="page-image"></div>
+    <div id="page-text" class="visually-hidden"></div>
+  </main>
+</body>
+</html>
