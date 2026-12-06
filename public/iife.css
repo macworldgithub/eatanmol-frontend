@@ -146,8 +146,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .arrow { position: relative; width: 15px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(-40deg); }
 .arrow::after { content: ''; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
 .footer-note { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-inline: 3px; font-size: 11px; color: var(--muted); }
-.footer-note a, .footer-note button { padding: 5px 0; border: 0; background: transparent; color: #853407; font-weight: 650; text-decoration: none; }
-.footer-note a:hover, .footer-note button:hover { text-decoration: underline; }
+.footer-note button { padding: 5px 0; border: 0; background: transparent; color: #853407; font-weight: 650; text-decoration: none; }
+.footer-note button:hover { text-decoration: underline; }
 
 .panel.feature-open {
   width: min(478px, calc(100vw - var(--right) - var(--left)));
@@ -174,9 +174,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .menu-card { display: flex; justify-content: space-between; align-items: center; gap: 5px; min-height: 52px; padding: 8px; border: 1px solid #e4c8b1; border-radius: 11px; background: #fffdf9; color: #382419; text-align: start; font-weight: 700; }
 .menu-card:hover { background: #ffe8d0; border-color: #cc976c; }
 .menu-card span { color: #853407; flex: none; }
-.menu-document { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
-.menu-document-actions { display: flex; justify-content: flex-end; padding: 3px 13px; background: #fffdf9; }
-.menu-document-actions a, .form-info a { display: inline-block; padding-block: 4px; color: #853407; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+.menu-document { min-height: 0; }
+.contact-card { display: grid; align-content: start; gap: 6px; overflow: auto; padding: 15px; }
+.contact-card p { margin: 0 0 6px; }
+.contact-card a { justify-self: start; color: #853407; text-underline-offset: 3px; }
 .menu-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); background: #fffdf9; }
 .menu-actions button:last-child { border-color: #db6d18; background: var(--orange); color: var(--charcoal); }
 .menu-actions button:last-child:hover { background: #ff9b42; }

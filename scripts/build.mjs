@@ -22,21 +22,12 @@ const source = new URL('../public/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const pdfjs = new URL('../node_modules/pdfjs-dist/', import.meta.url);
 const pdfOutput = new URL('pdfjs/', output);
-const [template, widget, vercel] = await Promise.all([
-  readFile(new URL('index.html', source), 'utf8'),
-  readFile(new URL('iife.js', source), 'utf8'),
-  readFile(new URL('../vercel.json', import.meta.url), 'utf8')
-]);
+const template = await readFile(new URL('index.html', source), 'utf8');
 const endpoint = new URL('/api/chat', url).href;
-const menuSources = Object.fromEntries(JSON.parse(vercel).rewrites.flatMap(({ source, destination }) => {
-  const menu = /^\/menu-pdf\/([a-z-]+)\.pdf$/.exec(source);
-  return menu ? [[menu[1], destination]] : [];
-}));
 await mkdir(pdfOutput, { recursive: true });
 await Promise.all([
   writeFile(new URL('index.html', output), template.replace('__CHAT_ENDPOINT__', endpoint)),
-  writeFile(new URL('iife.js', output), widget.replace('/* menu sources */ {}', JSON.stringify(menuSources))),
-  ...['iife.css', 'menu-viewer.html', 'menu-viewer.css', 'menu-viewer.mjs'].map(name => copyFile(new URL(name, source), new URL(name, output))),
+  ...['iife.js', 'iife.css', 'menu-viewer.html', 'menu-viewer.css', 'menu-viewer.mjs'].map(name => copyFile(new URL(name, source), new URL(name, output))),
   ...['pdf.min.mjs', 'pdf.worker.min.mjs'].map(name => copyFile(new URL(`legacy/build/${name}`, pdfjs), new URL(name, pdfOutput))),
   ...['cmaps', 'iccs', 'standard_fonts', 'wasm'].map(name => cp(new URL(`${name}/`, pdfjs), new URL(`${name}/`, pdfOutput), { recursive: true })),
   copyFile(new URL('LICENSE', pdfjs), new URL('LICENSE', pdfOutput))

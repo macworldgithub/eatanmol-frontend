@@ -36,6 +36,7 @@ button:focus-visible, select:focus-visible, main:focus-visible { outline: 2px so
 #previous, #next, #zoom-out, #zoom-in { font-size: 19px; }
 #status { margin: 0; padding: 9px; }
 #status:empty { padding: 0; }
+#retry { margin: 0 9px 9px; }
 #stage { position: relative; min-height: 0; overflow: auto; padding: 6px; scrollbar-gutter: stable; }
 #page-image { width: max-content; margin-inline: auto; background: #fff; box-shadow: 0 2px 8px #2c231e3d; }
 canvas { display: block; }

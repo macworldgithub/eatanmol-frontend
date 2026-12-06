@@ -8,10 +8,8 @@
   const launcherLabel = 'Chat now';
   const stylesheet = new URL(script.dataset.css || 'iife.css', script.src);
   const contact = { title: 'Contact Anmol', url: 'https://eatanmol.com/contact-us/' };
-  const officialHosts = new Set(['eatanmol.com', 'www.eatanmol.com', 'shop-anmol.com', 'anmol.tripleseat.com', 'portal.tripleseat.com']);
   const site = 'https://eatanmol.com';
   const menuHub = `${site}/catering/menu/`;
-  const menuSources = /* menu sources */ {};
   const forms = {
     inquiry: {
       title: 'Catering inquiry',
@@ -73,7 +71,7 @@
             <button type="button" data-view="menus">Catering menus <span aria-hidden="true">→</span></button>
             <button type="button" data-view="trays">Order by tray <span aria-hidden="true">→</span></button>
             <button type="button" data-view="inquiry">Plan an event <span aria-hidden="true">→</span></button>
-            <button type="button" data-question="Where can I see your partner venues?">Find a venue <span aria-hidden="true">↗</span></button>
+            <button type="button" data-question="What partner venues does Anmol list?">Find a venue <span aria-hidden="true">→</span></button>
           </div>
           <div class="messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
           <div class="status" role="status"></div>
@@ -87,7 +85,7 @@
           <div class="footer-note">
             <button type="button" data-view="menus">Menus</button>
             <button type="button" data-view="inquiry">Catering inquiry</button>
-            <a href="https://eatanmol.com/contact-us/" target="_blank" rel="noopener noreferrer">Contact Anmol <span aria-hidden="true">↗</span></a>
+            <button type="button" data-view="contact">Contact Anmol</button>
           </div>
         </footer>
         <section class="feature" aria-labelledby="feature-title" hidden>
@@ -103,8 +101,12 @@
               <button type="button" data-view="inquiry">Catering inquiry</button>
             </div>
           </div>
-          <div class="menu-document" hidden>
-            <div class="menu-document-actions"></div>
+          <div class="menu-document" hidden></div>
+          <div class="contact-card" hidden>
+            <p>Anmol Catering &amp; Events</p>
+            <a href="tel:+18334626665">(833) 462-6665</a>
+            <a href="mailto:info@eatanmol.com">info@eatanmol.com</a>
+            <p>1550 Illinois Rte 59, Suite 170<br>Naperville, IL 60563</p>
           </div>
           <div class="form-browser" data-form="inquiry" hidden></div>
           <div class="form-browser" data-form="trays" hidden></div>
@@ -143,7 +145,7 @@
   const menuGroups = root.querySelector('.menu-groups');
   const menuScroll = root.querySelector('.menu-scroll');
   const menuDocument = root.querySelector('.menu-document');
-  const menuDocumentActions = root.querySelector('.menu-document-actions');
+  const contactCard = root.querySelector('.contact-card');
   const formPanels = Object.fromEntries([...root.querySelectorAll('[data-form]')].map(panel => [panel.dataset.form, panel]));
   const transcript = [];
   let waiting = false;
@@ -163,21 +165,6 @@
       if (activeView === 'chat') scrollToLatest();
     } else {
       launcher.focus({ preventScroll: true });
-    }
-  }
-
-  function officialLink({ title: label, url }) {
-    try {
-      const parsed = new URL(url);
-      if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !officialHosts.has(parsed.hostname)) return null;
-      const anchor = document.createElement('a');
-      anchor.href = parsed.href;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      anchor.textContent = `${label} ↗`;
-      return anchor;
-    } catch {
-      return null;
     }
   }
 
@@ -228,7 +215,7 @@
     info.className = 'form-info';
     const note = document.createElement('p');
     note.textContent = form.note;
-    info.append(note, officialLink({ title: 'Open in a new tab', url: form.url }));
+    info.append(note);
     const frame = document.createElement('iframe');
     frame.title = `${form.title} form by Tripleseat`;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -252,6 +239,7 @@
     feature.hidden = showChat;
     menuBrowser.hidden = view !== 'menus';
     menuDocument.hidden = !showMenuDocument;
+    contactCard.hidden = view !== 'contact';
     back.dataset.view = showMenuDocument ? 'menus' : 'chat';
     back.lastElementChild.textContent = showMenuDocument ? 'Menus' : 'Chat';
     for (const [name, container] of Object.entries(formPanels)) container.hidden = name !== view;
@@ -264,10 +252,9 @@
       const [id, name] = menu.entry;
       featureTitle.textContent = name;
       if (!fromCatalog) renderMenus(menu.group);
-      const original = officialLink({ title: 'Open original PDF', url: menuSources[id] });
-      menuDocumentActions.replaceChildren(...(original ? [original] : []));
       const viewer = new URL('menu-viewer.html', script.src);
       viewer.searchParams.set('menu', id);
+      if (Number.isSafeInteger(menu.page) && menu.page > 0) viewer.searchParams.set('page', String(menu.page));
       const frame = document.createElement('iframe');
       frame.title = `${name} PDF viewer`;
       frame.src = viewer.href;
@@ -276,6 +263,8 @@
     } else if (view === 'menus') {
       featureTitle.textContent = 'Catering menus';
       if (menu || !menuScroll.hasChildNodes()) renderMenus(menu?.group ?? selectedGroup);
+    } else if (view === 'contact') {
+      featureTitle.textContent = 'Contact Anmol';
     } else {
       featureTitle.textContent = forms[view].title;
       mountForm(view);
@@ -284,25 +273,35 @@
   }
 
   function viewForLink(link) {
-    const official = officialLink(link);
-    if (!official) return null;
-    for (const [view, form] of Object.entries(forms)) {
-      if (official.href === form.url || (view === 'trays' && official.href === `${site}/catering/order-by-tray/`)) return { view };
+    for (const [group, { entries }] of menus.entries()) {
+      const entry = entries.find(([id]) => id !== 'trays' && id === link.menuId);
+      if (entry) return { view: 'menu-document', menu: { group, entry, page: link.page } };
     }
-    const url = new URL(official.href);
+    let url;
+    try {
+      url = new URL(link.url);
+    } catch {
+      return null;
+    }
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    for (const [view, form] of Object.entries(forms)) {
+      if (url.href === form.url || (view === 'trays' && url.href === `${site}/catering/order-by-tray/`)) return { view };
+    }
+    if (url.href === contact.url) return { view: 'contact' };
     if (!['eatanmol.com', 'www.eatanmol.com'].includes(url.hostname)) return null;
     const isMenuLink = url.href.startsWith(menuHub) || /menu|iftar|\.pdf$/i.test(url.pathname);
     if (!isMenuLink) return null;
     for (const [group, { entries }] of menus.entries()) {
-      const entry = entries.find(([id, , aliases]) => id !== 'trays' && (menuSources[id] === official.href || aliases.test(`${url.pathname.toLowerCase()} ${link.title.toLowerCase()}`)));
+      const entry = entries.find(([id, , aliases]) => id !== 'trays' && aliases.test(`${url.pathname.toLowerCase()} ${link.title.toLowerCase()}`));
       if (entry) return { view: 'menu-document', menu: { group, entry } };
     }
     return url.href.startsWith(menuHub) ? { view: 'menus' } : null;
   }
 
   function chatAction(link) {
+    if (!link || typeof link.title !== 'string') return null;
     const target = viewForLink(link);
-    if (!target) return officialLink(link);
+    if (!target) return null;
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = link.title;
@@ -315,8 +314,9 @@
     if (/^(?:catering )?menus?$/.test(request)) return { view: 'menus' };
     if (/^(?:(?:catering|event) )?(?:inquiry|enquiry|request) form$/.test(request)) return { view: 'inquiry' };
     if (/^(?:order by tray|tray order form)$/.test(request)) return { view: 'trays' };
+    const menuName = value => value.replace(/-/g, ' ').replace(/\b(?:catering|menus?|style)\b/g, '').replace(/\bstations\b/g, 'station').replace(/\s+/g, ' ').trim();
     for (const [group, { entries }] of menus.entries()) {
-      const entry = entries.find(([id, , aliases]) => id !== 'trays' && /\bmenus?$/.test(request) && aliases.test(request));
+      const entry = entries.find(([id, name]) => id !== 'trays' && /\bmenus?$/.test(request) && menuName(name.toLowerCase()) === menuName(request));
       if (entry) return { view: 'menu-document', menu: { group, entry } };
     }
     return null;

@@ -2,6 +2,7 @@ import { getDocument, GlobalWorkerOptions } from './pdfjs/pdf.min.mjs';
 
 const request = new URLSearchParams(location.search);
 const menu = request.get('menu');
+const requestedPage = Number(request.get('page'));
 const toolbar = document.querySelector('.toolbar');
 const status = document.querySelector('#status');
 const stage = document.querySelector('#stage');
@@ -13,6 +14,7 @@ const next = document.querySelector('#next');
 const zoomOut = document.querySelector('#zoom-out');
 const zoomIn = document.querySelector('#zoom-in');
 const fit = document.querySelector('#fit');
+const retry = document.querySelector('#retry');
 const zoomLevels = [1, 1.35, 1.8, 2.4, 3.2];
 const pdfAssets = new URL('./pdfjs/', import.meta.url);
 GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.mjs', pdfAssets).href;
@@ -57,14 +59,16 @@ async function paint() {
     if (activeRender !== revision) return;
     image.replaceChildren(canvas);
     status.textContent = '';
+    retry.hidden = true;
 
     const content = await page.getTextContent().catch(() => null);
     if (activeRender === revision) {
-      text.textContent = content?.items.map(item => item.str || '').join(' ').trim() || 'Open the original PDF link to review this page separately.';
+      text.textContent = content?.items.map(item => item.str || '').join(' ').trim() || 'Ask EatAnmol Assistant about this menu in chat.';
     }
   } catch (error) {
     if (activeRender !== revision || error.name === 'RenderingCancelledException') return;
-    status.textContent = 'This page could not load. Choose another page or use the original PDF link.';
+    status.textContent = 'This page could not load. Try again or ask about the menu in chat.';
+    retry.hidden = false;
   }
 }
 
@@ -97,13 +101,15 @@ async function openMenu() {
       iccUrl: new URL('iccs/', pdfAssets).href
     });
     pdf = await loading.promise;
+    if (Number.isSafeInteger(requestedPage) && requestedPage > 0) pageNumber = Math.min(requestedPage, pdf.numPages);
     for (let i = 1; i <= pdf.numPages; i++) {
       pageSelect.add(new Option(`${i} of ${pdf.numPages}`, String(i)));
     }
     toolbar.hidden = false;
     await paint();
   } catch {
-    status.textContent = 'The menu could not load. Open the original PDF using the link above.';
+    status.textContent = 'The menu could not load. Try again or ask about it in chat.';
+    retry.hidden = false;
   }
 }
 
@@ -113,6 +119,7 @@ pageSelect.addEventListener('change', () => goTo(Number(pageSelect.value)));
 fit.addEventListener('click', () => changeZoom(0));
 zoomOut.addEventListener('click', () => changeZoom(zoom - 1));
 zoomIn.addEventListener('click', () => changeZoom(zoom + 1));
+retry.addEventListener('click', () => pdf ? paint() : location.reload());
 new ResizeObserver(() => {
   if (stage.clientWidth > 0 && stage.clientWidth !== lastWidth) paint();
 }).observe(stage);

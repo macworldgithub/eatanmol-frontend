@@ -26,7 +26,7 @@ You can set `data-css` to an absolute stylesheet URL if you host the CSS separat
 
 ## Menus and forms inside the widget
 
-**Catering menus** follows the cuisine, occasion, course and other menu groups on Eat Anmol’s website. Select a menu to see every page of the original PDF in the widget. Visitors can navigate pages, zoom in, fit the page to the panel, or open the original PDF in a new tab. Vercel forwards the PDF requests to the specific Eat Anmol documents listed in `vercel.json`.
+**Catering menus** follows the cuisine, occasion, course and other menu groups on Eat Anmol’s website. Select a menu to see every page of the original PDF in the widget, with page navigation, zoom and fit-to-width. Visitors can ask detailed menu or website questions in chat, and a relevant menu button can open directly to the page referenced in an answer. Vercel forwards the viewer’s PDF requests to the specific Eat Anmol documents listed in `vercel.json`.
 
 **Plan an event** opens the official Tripleseat catering inquiry inside the panel. **Order by tray** opens the official Naperville ordering flow. The forms send details directly to Tripleseat when customers submit them.
 
