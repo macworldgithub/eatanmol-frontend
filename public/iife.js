@@ -5,7 +5,6 @@
   if (!script || !script.src || document.querySelector('anmol-chat-widget')) return;
 
   const endpoint = script.dataset.endpoint && new URL(script.dataset.endpoint, script.src);
-  const launcherLabel = 'Chat now';
   const stylesheet = new URL(script.dataset.css || 'iife.css', script.src);
   const contact = { title: 'Contact Anmol', url: 'https://eatanmol.com/contact-us/' };
   const site = 'https://eatanmol.com';
@@ -114,7 +113,7 @@
       </section>
       <button class="launcher" type="button" aria-expanded="false" aria-controls="anmol-panel">
         <span class="chat-icon" aria-hidden="true"><i></i></span>
-        <span>${launcherLabel}</span>
+        <span>Chat now</span>
       </button>
     </div>`;
 
@@ -159,9 +158,8 @@
 
   function setOpen(open) {
     panel.hidden = !open;
-    widget.classList.toggle('open', open);
+    launcher.hidden = open;
     launcher.setAttribute('aria-expanded', String(open));
-    launcher.lastElementChild.textContent = open ? 'Close chat' : launcherLabel;
     if (open) {
       (activeView === 'chat' ? title : featureTitle).focus({ preventScroll: true });
       if (activeView === 'chat') scrollToLatest();
@@ -402,7 +400,7 @@
     }
   }
 
-  launcher.addEventListener('click', () => setOpen(panel.hidden));
+  launcher.addEventListener('click', () => setOpen(true));
   close.addEventListener('click', () => setOpen(false));
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) {
@@ -439,7 +437,6 @@
     const keyboard = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
     widget.style.setProperty('--visible-height', `${viewport.height}px`);
     widget.style.setProperty('--keyboard', `${keyboard}px`);
-    widget.classList.toggle('keyboard', keyboard > 75);
   }
 
   window.visualViewport?.addEventListener('resize', adjustViewport);

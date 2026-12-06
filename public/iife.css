@@ -24,15 +24,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   --left: max(var(--edge), env(safe-area-inset-left, 0px));
   --bottom: max(var(--edge), env(safe-area-inset-bottom, 0px));
   --screen-height: 100vh;
-  --launcher-height: 56px;
-  --gap: 12px;
   position: fixed;
   z-index: 2147483000;
   right: var(--right);
   bottom: calc(var(--bottom) + var(--keyboard, 0px));
   display: grid;
   justify-items: end;
-  gap: var(--gap);
   font: 400 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
 }
@@ -44,7 +41,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   justify-content: center;
   align-items: center;
   gap: 11px;
-  min-height: var(--launcher-height);
+  min-height: 56px;
   max-width: calc(100vw - var(--right) - var(--left));
   padding: 0 21px 0 17px;
   border-radius: 99px;
@@ -66,8 +63,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .chat-icon i { width: 2.5px; height: 2.5px; border-radius: 50%; background: currentColor; box-shadow: -4.5px 0 currentColor, 4.5px 0 currentColor; }
 
 .panel {
+  --panel-height: 552px;
   width: min(404px, calc(100vw - var(--right) - var(--left)));
-  height: min(552px, max(0px, calc(var(--visible-height, var(--screen-height)) - var(--bottom) - max(var(--edge), env(safe-area-inset-top, 0px)) - var(--launcher-height) - var(--gap))));
+  height: min(var(--panel-height), max(0px, calc(var(--visible-height, var(--screen-height)) - var(--bottom) - max(var(--edge), env(safe-area-inset-top, 0px)))));
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
@@ -93,7 +91,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 .brand-logo {
   display: block;
-  width: 68px;
+  width: 40px;
   height: auto;
   flex: none;
 }
@@ -144,8 +142,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .footer-note button:hover { text-decoration: underline; }
 
 .panel.feature-open {
+  --panel-height: 665px;
   width: min(478px, calc(100vw - var(--right) - var(--left)));
-  height: min(665px, max(0px, calc(var(--visible-height, var(--screen-height)) - var(--bottom) - max(var(--edge), env(safe-area-inset-top, 0px)) - var(--launcher-height) - var(--gap))));
   grid-template-rows: auto minmax(0, 1fr);
 }
 
@@ -186,21 +184,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media (max-width: 450px) {
   .panel { border-radius: 20px; }
   .header { gap: 8px; padding: 13px 10px 13px 14px; }
-  .brand-logo { width: clamp(48px, 15vw, 64px); }
   .identity h2 { font-size: clamp(18px, 5.4vw, 24px); }
   .body { padding: 15px 12px 11px; }
   .footer { padding-inline: 11px; }
 }
 
 @media (max-height: 410px) {
-  .widget.open { --launcher-height: 0px; --gap: 0px; }
-  .widget.open .launcher { display: none; }
   .header { padding-block: 7px; }
   .body { padding-block: 9px; }
 }
-
-.widget.keyboard.open { --launcher-height: 0px; --gap: 0px; }
-.widget.keyboard.open .launcher { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
